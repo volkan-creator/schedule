@@ -556,6 +556,8 @@ class Job:
         minute = int(minute)
         second = int(second)
         self.at_time = datetime.time(hour, minute, second)
+        if tz is None:
+            self.at_time_zone = None
         return self
 
     def to(self, latest: int):

@@ -408,6 +408,13 @@ class SchedulerTests(TestCase):
             assert job.next_run.month == 11
             assert job.next_run.day == 25
 
+    def test_replacing_zoned_at_time_with_local_time(self):
+        mock_job = self.make_tz_mock_job()
+        with mock_datetime(2020, 1, 1, 10, 0, zone="UTC"):
+            job = every().day.at("08:00", "Asia/Tokyo")
+            job.at("12:30").do(mock_job)
+            self.assertEqual(job.next_run, datetime.datetime(2020, 1, 1, 12, 30))
+
     def test_at_time_hour(self):
         with mock_datetime(2010, 1, 6, 12, 20):
             mock_job = make_mock_job()
